@@ -76,6 +76,12 @@ p {
     font-size: 16px;
 }
 
+/* Indent section content slightly under its heading */
+#about p,
+#teaching ul {
+    margin-left: 4px;
+}
+
 /* About: real gaps between paragraphs */
 #about p + p {
     margin-top: 10px;
