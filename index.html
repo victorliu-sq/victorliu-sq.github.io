@@ -12,8 +12,7 @@
 </head>
 <body>
 
-<header>
-    <img src="img/profile.jpg" alt="Jiaxin Liu" class="profile"/>
+<header class="hero">
     <div>
         <h1>
             Jiaxin Liu
@@ -25,28 +24,32 @@
         <p>Columbus, OH 43210, U.S.A.</p>
         <p><i>E-mail</i>: liu.11080 <b>at</b> osu <b>dot</b> edu</p>
 
-        <ul class="links-text">
-            <li><a href="https://scholar.google.com/citations?user=MA8EoOUAAAAJ&hl=en">Google Scholar</a></li>
-            <li><a href="https://github.com/victorliu-sq">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/jiaxinliu-osu/">LinkedIn</a></li>
-        </ul>
+        <div class="hero-links">
+            <a class="hero-link" href="https://scholar.google.com/citations?user=MA8EoOUAAAAJ&hl=en">Google Scholar</a>
+            <a class="hero-link" href="https://github.com/victorliu-sq">GitHub</a>
+            <a class="hero-link" href="https://www.linkedin.com/in/jiaxinliu-osu/">LinkedIn</a>
+        </div>
     </div>
 </header>
 
 <section id="about">
     <h2>About</h2>
     <p>
-        I'm Jiaxin Liu, a third-year Ph.D. student in the
+        I'm Jiaxin Liu, a fourth-year Ph.D. student in the
         <a href="https://cse.osu.edu/">Department of Computer Science and Engineering</a>
-        at <a href="https://www.osu.edu/">The Ohio State University (OSU)</a>.
-
-
-        I am very fortunate to be advised by
+        at <a href="https://www.osu.edu/">The Ohio State University (OSU)</a>,
+        where I am very fortunate to be advised by
         <a href="https://xiaodongzhang1911.github.io/">Prof. Xiaodong Zhang</a>.
+    </p>
 
-        My research area focuses on algorithm engineering, with an emphasis on accelerating
-        irregular data-intensive applications through modern hardwares.
-
+    <p>
+        My research focuses on algorithm engineering and performance characterization for irregular,
+        data-intensive applications on modern hardware.
+        Through systematic, quantitative measurement and profiling across multi-core CPUs, GPUs, and
+        ray tracing (RT) cores, I derive novel and practical hardware-specific insights into how these workloads
+        interact with the underlying architecture and where their performance bottlenecks arise.
+        These findings effectively guide architecture-aware designs that accelerate algorithms and systems
+        in this post-Moore's Law era.
     </p>
 
     <p>
@@ -71,10 +74,18 @@
         <!--        </li>-->
 
         <li>
-            <i>Oct, 2025 &nbsp</i>
-            <strong>Bamboo-SMP</strong> has been accepted by
-            <a href="https://pact2025.github.io/">PACT 2025</a>,
-            with all three Artifact-Evaluation badges!
+            <span class="date-tag">Dec 2026</span>
+            <strong>Re-RTBench</strong>, the first benchmark suite for repurposed ray tracing cores,
+            has been accepted by
+            <a href="https://www.sigmetrics.org/sigmetrics2027/">SIGMETRICS 2027</a>!
+        </li>
+
+        <li>
+            <span class="date-tag">Oct 2025</span>
+            <strong>Bamboo-SMP</strong>, the fastest stable marriage solver,
+            has been accepted by
+            <a href="https://pact2025.github.io/">PACT 2025</a>
+            with all three artifact badges!
         </li>
     </ul>
 </section>
@@ -93,6 +104,21 @@
         <!--                <i> The Association for Computing Machinery's Special Interest Group on Measurement and Evaluation </i>-->
         <!--            </div>-->
         <!--        </li>-->
+
+        <li>
+            <b class="paper-title">
+                Re-RTBench: A Repurposed Ray Tracing Core Benchmark Suite for System Insights and Performance
+                Characterization
+            </b>
+            <br/>
+            <div class="pub-meta">
+                <span class="authors"><u>Jiaxin Liu</u>, Dayi Fan, Liang Geng, Rubao Lee, Cathy H. Xia, Xiaodong Zhang</span><br/>
+                <b>SIGMETRICS 2027</b>:
+                <i>
+                    The ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems
+                </i>
+            </div>
+        </li>
 
         <li>
             <b class="paper-title">

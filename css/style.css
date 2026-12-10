@@ -5,61 +5,103 @@ html {
 
 body {
     font-family: "Helvetica", "Arial", sans-serif;
-    margin: 40px;
+    margin: 20px;
+    max-width: 960px;
     line-height: 1.6;
-    color: #333;
-    background-color: #fff;
-    font-size: 18px;
+    color: #243b53;
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 220px) no-repeat #fff;
+    font-size: 16px;
 }
 
-header {
+/* Intro card */
+.hero {
+    margin-bottom: 28px;
+    padding: 20px 24px;
+    border: 1px solid #d9e5f2;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffffff 0%, #eef5ff 100%);
+    box-shadow: 0 10px 24px rgba(16, 42, 67, 0.06);
+}
+
+.hero-links {
     display: flex;
-    align-items: flex-start;
-    margin-bottom: 50px;
-    gap: 30px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
 }
 
-/* Profile image */
-img.profile {
-    width: 170px;
-    height: 270px;
-    object-fit: cover;
-    margin-top: 11px;
-    border: 1px solid #ccc;
-    flex-shrink: 0;
+.hero-link {
+    padding: 4px 12px;
+    border: 1px solid #d7e3f2;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hero-link:hover {
+    background: #eaf2ff;
+    text-decoration: none;
+    opacity: 1;
+}
+
+/* Small date label in News */
+.date-tag {
+    display: inline-block;
+    /* fixed width so the text after every date starts at the same place */
+    box-sizing: border-box;
+    min-width: 78px;
+    text-align: center;
+    margin-right: 8px;
+    padding: 1px 9px;
+    border-radius: 999px;
+    background: #dce9ff;
+    color: #16324f;
+    font-size: 13px;
 }
 
 /* Name */
 h1 {
-    margin: 0;
-    font-size: 30px;
+    margin: 0 0 6px;
+    font-size: 28px;
     line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #102a43;
 }
 
 /* Paragraphs */
 p {
     margin: 2px 0;
-    font-size: 22px;
+    font-size: 16px;
+}
+
+/* About: real gaps between paragraphs */
+#about p + p {
+    margin-top: 10px;
 }
 
 /* Section titles */
 h2 {
-    border-bottom: 2px solid #ccc;
-    padding-bottom: 2px;
-    margin-top: 60px;
-    font-size: 32px;
+    margin-top: 32px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    font-size: 22px;
+    color: #102a43;
+    /* underline runs from the left edge and fades out by mid-page */
+    background: linear-gradient(90deg, #9db8dc 0%, rgba(157, 184, 220, 0) 100%) left bottom / 50% 2px no-repeat;
 }
 
 /* Unordered lists */
 ul {
     margin-top: 0;
-    padding-left: 6px;
-    font-size: 22px;
+    padding-left: 0;
+    font-size: 16px;
     list-style-type: none;
 }
 
 ul li {
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     line-height: 1.6;
 }
 
@@ -67,17 +109,17 @@ ul li {
 ol {
     margin-top: 0;
     padding-left: 24px;
-    font-size: 22px;
+    font-size: 16px;
 }
 
 ol li {
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     line-height: 1.6;
 }
 
 /* Unified link style */
 a {
-    color: #004aad;
+    color: #174ea6;
     text-decoration: underline;
 }
 
@@ -101,19 +143,19 @@ a:hover {
 
 .links-text li:not(:last-child)::after {
     content: " | ";
-    color: #004aad;
+    color: #9db8dc;
 }
 
 #publications .pub-meta {
-    font-size: 18px;
+    font-size: 15px;
 }
 
 #publications .links-text {
-    font-size: 18px;
+    font-size: 15px;
 }
 
 #publications .links-text a {
-    font-size: 18px;
+    font-size: 15px;
 }
 
 #publications ol {
@@ -121,7 +163,7 @@ a:hover {
 }
 
 #publications ol > li {
-    margin-bottom: 1.8rem;
+    margin-bottom: 1.2rem;
 }
 
 #publications ol > li:last-child {
@@ -135,18 +177,6 @@ a:hover {
         font-size: 16px;
     }
 
-    header {
-        flex-direction: column;
-        gap: 16px;
-        margin-bottom: 32px;
-    }
-
-    img.profile {
-        width: 140px;
-        height: auto;
-        margin-top: 0;
-    }
-
     h1 {
         font-size: 24px;
     }
@@ -156,8 +186,8 @@ a:hover {
     }
 
     h2 {
-        font-size: 22px;
-        margin-top: 36px;
+        font-size: 20px;
+        margin-top: 28px;
     }
 
     ul,
