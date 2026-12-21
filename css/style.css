@@ -15,6 +15,7 @@ body {
 
 /* Intro card */
 .hero {
+    position: relative;
     margin-bottom: 28px;
     padding: 20px 24px;
     border: 1px solid #d9e5f2;
@@ -45,6 +46,34 @@ body {
     text-decoration: none;
     opacity: 1;
 }
+
+/* Sun / moon theme switch in the top-right corner of the intro card */
+.theme-toggle {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #d7e3f2;
+    border-radius: 50%;
+    background: #fff;
+    color: #174ea6;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.theme-toggle:hover {
+    background: #eaf2ff;
+    transform: rotate(15deg);
+}
+
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 /* Small date label in News */
 .date-tag {
@@ -174,6 +203,55 @@ a:hover {
 
 #publications ol > li:last-child {
     margin-bottom: 0;
+}
+
+/* Dark theme */
+[data-theme="dark"] body {
+    color: #d3dde8;
+    background: linear-gradient(180deg, #131c2b 0%, #0f1622 220px) no-repeat #0f1622;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2 {
+    color: #eef3f9;
+}
+
+[data-theme="dark"] h2 {
+    background-image: linear-gradient(90deg, #4f6d94 0%, rgba(79, 109, 148, 0) 100%);
+}
+
+[data-theme="dark"] a {
+    color: #8ab4f8;
+}
+
+[data-theme="dark"] .hero {
+    border-color: #26364d;
+    background: linear-gradient(135deg, #172234 0%, #1b2a42 100%);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .hero-link,
+[data-theme="dark"] .theme-toggle {
+    border-color: #33496a;
+    background: #131d2c;
+}
+
+[data-theme="dark"] .hero-link:hover,
+[data-theme="dark"] .theme-toggle:hover {
+    background: #22324a;
+}
+
+[data-theme="dark"] .theme-toggle {
+    color: #f6c453;
+}
+
+[data-theme="dark"] .date-tag {
+    background: #24395a;
+    color: #dbe7f7;
+}
+
+[data-theme="dark"] .links-text li:not(:last-child)::after {
+    color: #4f6d94;
 }
 
 /* Mobile */
