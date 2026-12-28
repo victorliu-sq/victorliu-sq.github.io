@@ -90,6 +90,22 @@ body {
     font-size: 13px;
 }
 
+/* News: date on the left, headline plus a short description on the right */
+#news li {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 10px;
+}
+
+#news .date-tag {
+    flex: none;
+}
+
+.news-note {
+    font-size: 15px;
+    color: #5b7086;
+}
+
 /* Name */
 h1 {
     margin: 0 0 6px;
@@ -181,15 +197,8 @@ a:hover {
     color: #9db8dc;
 }
 
+#publications .links-text,
 #publications .pub-meta {
-    font-size: 15px;
-}
-
-#publications .links-text {
-    font-size: 15px;
-}
-
-#publications .links-text a {
     font-size: 15px;
 }
 
@@ -250,8 +259,80 @@ a:hover {
     color: #dbe7f7;
 }
 
+[data-theme="dark"] .news-note {
+    color: #9fb0c3;
+}
+
 [data-theme="dark"] .links-text li:not(:last-child)::after {
     color: #4f6d94;
+}
+
+/* Desktop: intro card on the left (stays in view), sections in the middle */
+@media (min-width: 1000px) {
+    body {
+        display: grid;
+        grid-template-columns: 364px minmax(0, 1fr);
+        column-gap: 40px;
+        align-items: start;
+        max-width: 1284px;
+        margin: 0 auto;
+        padding: 32px 24px;
+    }
+
+    .hero {
+        position: sticky;
+        top: 32px;
+        margin-bottom: 0;
+        padding: 20px;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.45;
+        margin: 6px 0;
+    }
+
+    /* keep the three links on one row */
+    .hero-links {
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .hero-link {
+        padding: 4px 11px;
+        font-size: 13.5px;
+        white-space: nowrap;
+    }
+
+    /* small enough for the full SIGMETRICS name to fit on one line */
+    #publications .pub-meta,
+    #publications .links-text {
+        font-size: 14px;
+    }
+
+    /* Publications use the full column so each title fits on one line;
+       running text stays narrower for easier reading */
+    #about p {
+        max-width: 804px;
+    }
+
+    .paper-title {
+        display: block;
+        font-size: 15px;
+        text-wrap: balance;
+    }
+
+    .paper-title + br {
+        display: none;
+    }
+
+    .name-zh {
+        white-space: nowrap;
+    }
+
+    main > section:first-child h2 {
+        margin-top: 0;
+    }
 }
 
 /* Mobile */
@@ -284,9 +365,7 @@ a:hover {
         padding-left: 0;
     }
 
-    #publications .pub-meta,
-    #publications .links-text,
-    #publications .links-text a {
+    #publications .pub-meta {
         font-size: 15px;
     }
 }
