@@ -181,10 +181,10 @@ a:hover {
 
 /* Author lists: co-authors in grey so my own name stands out in near-black */
 .authors {
-    color: #5b7086;
+    color: #73859a;
 }
 
-.authors strong {
+.authors .me {
     color: #102a43;
 }
 
@@ -269,10 +269,10 @@ a:hover {
 }
 
 [data-theme="dark"] .authors {
-    color: #9fb0c3;
+    color: #8597ab;
 }
 
-[data-theme="dark"] .authors strong {
+[data-theme="dark"] .authors .me {
     color: #eef3f9;
 }
 
