@@ -101,9 +101,9 @@ body {
     flex: none;
 }
 
-/* Selling point of a paper, shown as a red tag after the authors */
+/* Selling point of a paper, shown as a red note at the bottom of its entry */
 .pub-tag-row {
-    margin: -2px 0 2px;
+    margin: 4px 0 0;
     line-height: 1.3;
 }
 
