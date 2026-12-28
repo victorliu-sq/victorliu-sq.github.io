@@ -38,12 +38,13 @@ body {
     background: #fff;
     font-size: 14px;
     font-weight: 600;
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 .hero-link:hover {
     background: #eaf2ff;
-    text-decoration: none;
+    text-decoration: underline;
     opacity: 1;
 }
 
@@ -103,7 +104,16 @@ body {
 
 /* Selling point of a paper, shown as a red note at the bottom of its entry */
 .pub-tag-row {
-    margin: 4px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 10px;
+    margin: 2px 0 3px;
+    line-height: 1.3;
+}
+
+/* links beside the tag must not make that row taller than the tag itself */
+.pub-tag-row .links-text li {
     line-height: 1.3;
 }
 
@@ -241,8 +251,14 @@ a:hover {
 
 /* Dark theme */
 [data-theme="dark"] body {
-    color: #d3dde8;
+    color: #a9b7c7;
     background: linear-gradient(180deg, #131c2b 0%, #0f1622 220px) no-repeat #0f1622;
+}
+
+/* bold text is near-white so it stands apart from the greyer running text */
+[data-theme="dark"] strong,
+[data-theme="dark"] b {
+    color: #f2f6fb;
 }
 
 [data-theme="dark"] h1,
