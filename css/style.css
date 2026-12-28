@@ -179,6 +179,15 @@ a:hover {
     opacity: 0.85;
 }
 
+/* Author lists: co-authors in grey so my own name stands out in near-black */
+.authors {
+    color: #5b7086;
+}
+
+.authors strong {
+    color: #102a43;
+}
+
 /* Inline link list */
 .links-text {
     list-style: none;
@@ -257,6 +266,14 @@ a:hover {
 [data-theme="dark"] .date-tag {
     background: #24395a;
     color: #dbe7f7;
+}
+
+[data-theme="dark"] .authors {
+    color: #9fb0c3;
+}
+
+[data-theme="dark"] .authors strong {
+    color: #eef3f9;
 }
 
 [data-theme="dark"] .news-note {
