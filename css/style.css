@@ -90,7 +90,7 @@ body {
     font-size: 13px;
 }
 
-/* News: date on the left, headline plus a short description on the right */
+/* News: date on the left, headline on the right */
 #news li {
     display: flex;
     align-items: baseline;
@@ -101,9 +101,24 @@ body {
     flex: none;
 }
 
-.news-note {
-    font-size: 15px;
-    color: #5b7086;
+/* Selling point of a paper, shown as a red tag after the authors */
+.pub-tag-row {
+    margin: -2px 0 2px;
+    line-height: 1.3;
+}
+
+.pub-tag {
+    display: inline-block;
+    /* pull the pill left so its text lines up with the title and authors */
+    margin-left: -6px;
+    padding: 0 7px 0 5px;
+    border: 1px solid #e2a3a3;
+    border-radius: 999px;
+    color: #c62828;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
 }
 
 /* Name */
@@ -277,8 +292,12 @@ a:hover {
     color: #eef3f9;
 }
 
-[data-theme="dark"] .news-note {
-    color: #9fb0c3;
+[data-theme="dark"] .pub-tag {
+    color: #ff8a80;
+}
+
+[data-theme="dark"] .pub-tag {
+    border-color: #8a4a48;
 }
 
 [data-theme="dark"] .links-text li:not(:last-child)::after {
