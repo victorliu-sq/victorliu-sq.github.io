@@ -24,28 +24,20 @@ body {
     box-shadow: 0 10px 24px rgba(16, 42, 67, 0.06);
 }
 
+/* Plain underlined links separated by " | ", like PDF | CODE | PPT below */
 .hero-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-}
-
-.hero-link {
-    padding: 4px 12px;
-    border: 1px solid #d7e3f2;
-    border-radius: 999px;
-    background: #fff;
+    margin-top: 10px;
     font-size: 14px;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 2px;
 }
 
-.hero-link:hover {
-    background: #eaf2ff;
-    text-decoration: underline;
-    opacity: 1;
+/* inline-block keeps the link underline off the separator */
+.hero-link:not(:last-child)::after {
+    content: "|";
+    display: inline-block;
+    margin: 0 5px;
+    color: #9db8dc;
 }
 
 /* Sun / moon theme switch in the top-right corner of the intro card */
@@ -102,33 +94,16 @@ body {
     flex: none;
 }
 
-/* Selling point of a paper, shown as a red note at the bottom of its entry */
+/* Selling point of a paper: a red line under the venue */
+/* same size and line spacing as the author and venue lines above it */
 .pub-tag-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 10px;
-    margin: 2px 0 3px;
-    line-height: 1.3;
-}
-
-/* links beside the tag must not make that row taller than the tag itself */
-.pub-tag-row .links-text li {
-    line-height: 1.3;
+    margin: 0;
+    line-height: 1.6;
 }
 
 .pub-tag {
-    display: inline-block;
-    /* pull the pill left so its text lines up with the title and authors */
-    margin-left: -6px;
-    padding: 0 7px 0 5px;
-    border: 1px solid #e2a3a3;
-    border-radius: 999px;
     color: #c62828;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.5;
-    white-space: nowrap;
+    font-style: italic;
 }
 
 /* Name */
@@ -214,17 +189,17 @@ a:hover {
     font-weight: 700;
 }
 
-/* Inline link list */
+/* Inline link list: PDF | CODE | PPT */
 .links-text {
     list-style: none;
     padding: 0;
     margin: 0;
-    text-align: left;
+    line-height: 1.6;
 }
 
 .links-text li {
     display: inline;
-    margin-right: 0;
+    margin: 0;
 }
 
 .links-text li:not(:last-child)::after {
@@ -233,6 +208,7 @@ a:hover {
 }
 
 #publications .links-text,
+#publications .pub-tag-row,
 #publications .pub-meta {
     font-size: 15px;
 }
@@ -280,13 +256,16 @@ a:hover {
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
-[data-theme="dark"] .hero-link,
+[data-theme="dark"] .hero-link:not(:last-child)::after,
+[data-theme="dark"] .links-text li:not(:last-child)::after {
+    color: #4f6d94;
+}
+
 [data-theme="dark"] .theme-toggle {
     border-color: #33496a;
     background: #131d2c;
 }
 
-[data-theme="dark"] .hero-link:hover,
 [data-theme="dark"] .theme-toggle:hover {
     background: #22324a;
 }
@@ -310,14 +289,6 @@ a:hover {
 
 [data-theme="dark"] .pub-tag {
     color: #ff8a80;
-}
-
-[data-theme="dark"] .pub-tag {
-    border-color: #8a4a48;
-}
-
-[data-theme="dark"] .links-text li:not(:last-child)::after {
-    color: #4f6d94;
 }
 
 /* Desktop: intro card on the left (stays in view), sections in the middle */
@@ -345,20 +316,9 @@ a:hover {
         margin: 6px 0;
     }
 
-    /* keep the three links on one row */
-    .hero-links {
-        flex-wrap: nowrap;
-        gap: 6px;
-    }
-
-    .hero-link {
-        padding: 4px 11px;
-        font-size: 13.5px;
-        white-space: nowrap;
-    }
-
     /* small enough for the full SIGMETRICS name to fit on one line */
     #publications .pub-meta,
+    #publications .pub-tag-row,
     #publications .links-text {
         font-size: 14px;
     }
@@ -372,6 +332,8 @@ a:hover {
     .paper-title {
         display: block;
         font-size: 15px;
+        /* gap to the red line below equals the gaps between the meta lines */
+        line-height: 1.56;
         text-wrap: balance;
     }
 
